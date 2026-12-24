@@ -2,8 +2,8 @@ import socketio
 import redis.asyncio as redis
 from fastapi import FastAPI, HTTPException
 from redis.exceptions import RedisError
-from src.config import settings
-from src.realtime import sio
+from backend.src.models.config import settings
+from backend.src.socket.realtime import sio
 
 api = FastAPI(title="ByteMe", description="Settle it in the editor.", version="0.1.0")
 
@@ -11,8 +11,6 @@ async def startup():
     api.state.redis = redis.from_url(
         settings.REDIS_URL,
         decode_responses=True,
-        socket_connect_timeout=2,
-        socket_timeout=2,
     )
 
 async def shutdown():
