@@ -1,4 +1,4 @@
-# ByteMe()
+# ByteMe
 
 > **Settle it in the editor.**
 
